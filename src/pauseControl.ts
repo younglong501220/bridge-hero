@@ -6,8 +6,8 @@
 type Listener = (paused: boolean) => void;
 
 interface MountOptions {
-  /** 暫停鈕放在哪個元素的右上角；不給就固定在整個畫面右上角 */
-  container?: HTMLElement | null;
+  /** 暫停鈕放在哪個元素的右上角（可給函式，遊戲重建畫面時也找得到）；不給就固定在整個畫面右上角 */
+  container?: HTMLElement | null | (() => HTMLElement | null | undefined);
   /** 只在這個條件成立時才能暫停／顯示暫停鈕（例如遊戲進行中）；預設一律可以 */
   canPause?: () => boolean;
   /** 暫停鈕離角落的距離（px） */
@@ -142,11 +142,10 @@ class GamePause {
       e.stopImmediatePropagation();
       this.toggle();
     };
-    // 用捕獲階段，搶在遊戲自己的按鍵處理之前；暫停中也擋掉其他按鍵
+    // 用捕獲階段，搶在遊戲自己的按鍵處理之前；暫停中擋掉其他按下的鍵（放開的鍵照常送出，避免卡鍵）
     const blockKeys = (e: KeyboardEvent) => { if (this.paused && !keys.includes(e.key)) e.stopImmediatePropagation(); };
     window.addEventListener('keydown', onKey, true);
     window.addEventListener('keydown', blockKeys, true);
-    window.addEventListener('keyup', blockKeys, true);
     const onVis = () => { if (document.hidden) this.setPaused(true); };
     document.addEventListener('visibilitychange', onVis);
 
@@ -161,7 +160,6 @@ class GamePause {
       window.clearInterval(this.timer);
       window.removeEventListener('keydown', onKey, true);
       window.removeEventListener('keydown', blockKeys, true);
-      window.removeEventListener('keyup', blockKeys, true);
       document.removeEventListener('visibilitychange', onVis);
       btn.remove(); ov.remove(); style.remove();
       this.btn = null; this.overlay = null;
@@ -178,7 +176,7 @@ class GamePause {
     btn.classList.toggle('gp-hidden', this.paused || !can);
     const top = this.opts.top ?? 10;
     const side = this.opts.right ?? 10;
-    const c = this.opts.container;
+    const c = typeof this.opts.container === 'function' ? this.opts.container() : this.opts.container;
     if (c && c.isConnected) {
       const r = c.getBoundingClientRect();
       btn.style.top = `${Math.max(4, r.top + top)}px`;
