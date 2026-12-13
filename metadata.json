@@ -1,6 +1,5 @@
 {
-  "name": "Stick Hero - 英雄難過棍子關",
-  "description": "經典《Stick Hero》（英雄難過棍子關）網頁遊戲，具備原生 Canvas 動畫、中心紅點 Perfect 判定、Web Audio 合成音效與全平台操作支援。",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "name": "搭橋英雄 Bridge Hero",
+  "description": "原創搭橋過關遊戲：原生 Canvas 動畫、中心完美落點加分、粒子特效與最高分紀錄。",
+  "requestFramePermissions": []
 }

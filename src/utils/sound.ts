@@ -1,4 +1,4 @@
-// Web Audio API Sound Controller for Stick Hero
+// Web Audio API Sound Controller for Bridge Hero
 export class SoundController {
   private ctx: AudioContext | null = null;
   public isMuted: boolean = false;

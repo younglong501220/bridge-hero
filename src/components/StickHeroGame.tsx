@@ -589,8 +589,8 @@ export const StickHeroGame: React.FC = () => {
       // Overlay screens (START / GAMEOVER)
       if (currentState === 'START') {
         drawOverlay(
-          'STICK HERO',
-          '英雄難過棍子關',
+          'BRIDGE HERO',
+          '搭橋英雄',
           ['按住螢幕 / 空白鍵使棍子變長', '放開以搭橋讓忍者通行', '落在紅心可獲 PERFECT +2 分'],
           '點擊螢幕 或 按空白鍵開始'
         );
@@ -702,9 +702,9 @@ export const StickHeroGame: React.FC = () => {
       <div className="w-full flex items-center justify-between px-3 py-2.5 mb-2 bg-slate-800/80 backdrop-blur-md rounded-xl border border-slate-700/60 shadow-lg text-sm">
         <div className="flex items-center gap-2">
           <span className="w-3 h-3 rounded-full bg-red-500 animate-pulse"></span>
-          <h1 className="font-bold text-slate-100 text-base tracking-wide">Stick Hero</h1>
+          <h1 className="font-bold text-slate-100 text-base tracking-wide">Bridge Hero</h1>
           <span className="text-xs px-2 py-0.5 rounded-full bg-slate-700 text-slate-300 font-medium">
-            英雄難過棍子關
+            搭橋英雄
           </span>
         </div>
 
