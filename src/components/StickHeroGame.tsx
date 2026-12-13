@@ -1,3 +1,4 @@
+import { gamePause } from '../pauseControl';
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { Volume2, VolumeX, RotateCcw, Award, Sparkles, HelpCircle } from 'lucide-react';
 import { GameState, Platform, Stick, Hero, FloatingText } from '../types';
@@ -681,7 +682,8 @@ export const StickHeroGame: React.FC = () => {
       const dt = Math.min((timestamp - lastTimeRef.current) / 1000, 0.1);
       lastTimeRef.current = timestamp;
 
-      update(dt);
+      // 暫停中只畫面、不更新
+      if (!gamePause.isPaused()) update(dt);
       render();
 
       animationFrameIdRef.current = requestAnimationFrame(gameLoop);
@@ -695,6 +697,17 @@ export const StickHeroGame: React.FC = () => {
       }
     };
   }, [spawnNextPlatform, resetGame, CANVAS_WIDTH, CANVAS_HEIGHT, GROUND_Y, HERO_WIDTH, HERO_HEIGHT, RED_DOT_WIDTH]);
+
+  // 暫停鈕（遊戲進行中才出現）、P／Esc、切換分頁自動暫停
+  useEffect(
+    () =>
+      gamePause.mount({
+        container: containerRef.current,
+        top: 56, // 放在右上角「紅點」徽章下方
+        canPause: () => stateRef.current !== 'START' && stateRef.current !== 'GAMEOVER',
+      }),
+    [],
+  );
 
   return (
     <div className="relative flex flex-col items-center justify-center w-full max-w-md mx-auto select-none">
